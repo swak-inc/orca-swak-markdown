@@ -58,9 +58,12 @@ await build({
   plugins: [{
     name: 'desktop-pdf-assets',
     setup(builder) {
-      builder.onLoad({ filter: /\.ttf$/ }, async ({ path }) => ({
-        contents: gzipSync(await readFile(path), { level: 9 }), loader: 'binary'
-      }));
+      builder.onLoad({ filter: /\.ttf$/ }, async ({ path }) => {
+        const contents = gzipSync(await readFile(path), { level: 9 });
+        // gzipヘッダーのOSバイトを初版の値（macOS）に揃え、Linuxでも同じ配布ファイルを再現する。
+        contents[9] = 19;
+        return { contents, loader: 'binary' };
+      });
     }
   }]
 });
