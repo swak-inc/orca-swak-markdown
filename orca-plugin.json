@@ -1,0 +1,39 @@
+{
+  "manifestVersion": 2,
+  "id": "swak-markdown",
+  "name": "Swak Markdown",
+  "version": "1.0.0",
+  "description": "SwakのライブプレビューでMarkdownを読み書きし、コードのコピーや日本語PDFの保存ができます。",
+  "author": { "name": "Swak Inc.", "url": "https://swak.jp" },
+  "license": "MIT",
+  "icon": "icon.png",
+  "cover": {
+    "path": "screenshots/markdown.png",
+    "alt": "ライトモードでチェックリスト、JavaScript、章の目次を開いたSwak Markdown"
+  },
+  "screenshots": [
+    {
+      "path": "screenshots/markdown.png",
+      "alt": "濃紺の見出しとチェックリスト、コードのコピー、PDF保存が見えるライブ編集画面"
+    },
+    {
+      "path": "screenshots/reading-dark.png",
+      "alt": "ダークモードの閲覧画面で色分けされたJavaScriptとコピーボタンを表示"
+    }
+  ],
+  "engines": { "orca": ">=1.4.286" },
+  "execution": "sandboxed-ui",
+  "contributes": {
+    "customEditors": [
+      {
+        "id": "markdown",
+        "title": "Swak Markdown",
+        "extensions": [".md", ".markdown"],
+        "entry": "editor.html",
+        "priority": "option",
+        "contentKind": "text",
+        "frame": "any"
+      }
+    ]
+  }
+}

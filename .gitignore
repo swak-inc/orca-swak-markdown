@@ -1,0 +1,15 @@
+node_modules/
+.orca/
+.DS_Store
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+token.json
+tokens.json
+test-results/
+uat/
+*.zip

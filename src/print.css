@@ -1,0 +1,26 @@
+/* 共通テーマの見出し、チェックボックス、コード色を、白いA4の用紙に適用する。 */
+body.vscode-body {
+  margin: 0; padding: 0; color-scheme: light; background: white; color: #222;
+  font: 14px/1.6 Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", sans-serif;
+  --vscode-editor-foreground: #222; --vscode-descriptionForeground: #555;
+  --font-text-size: 14px; --text-normal: #222;
+}
+.print .markdown-preview-view {
+  column-width: var(--paper-width); column-count: 1; column-gap: 0; column-fill: auto;
+  width: var(--paper-width); height: var(--paper-height);
+  margin: 0; padding: 0; max-width: none;
+  line-height: 1.6; overflow-wrap: anywhere; --p-spacing: 16.8px;
+}
+.print .markdown-preview-view > div:first-child > :first-child { margin-top: 0; }
+.print .markdown-body h1 { box-shadow: none !important; }
+.print .markdown-body > div:has(> h1) ~ div:has(> h1) { break-before: column; }
+.print .markdown-body > div:has(> h1) ~ div > h1 { margin-top: 0; }
+.print .markdown-body > div:has(> :is(h1,h2,h3,h4,h5,h6)) { break-after: avoid-column; break-inside: avoid-column; }
+.print :is(tr, img, svg) { break-inside: avoid-column; }
+.print .markdown-body :is(p, pre, li) { orphans: 2; widows: 2; }
+.print .markdown-body :is(img, svg) { max-width: 100%; }
+.print .markdown-body img { max-height: var(--paper-height); object-fit: contain; }
+.print .markdown-body pre { white-space: pre-wrap; overflow: visible; padding: 12px 16px; }
+.print .markdown-body :is(code, pre) { font-family: Menlo, Consolas, monospace; font-size: 0.88em; }
+.print .markdown-body pre code { font-size: inherit; white-space: inherit; }
+.print .callout-fold { display: none; }
