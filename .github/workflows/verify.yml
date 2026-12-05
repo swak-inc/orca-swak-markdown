@@ -1,0 +1,66 @@
+name: プラグインの検証
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: ビルド・Orca検査・画面テスト
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Orca版を取得
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          path: orca-swak-markdown
+          persist-credentials: false
+
+      - name: 共有元のSwak Markdownを取得
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: swak-inc/vscode-swak-markdown
+          ref: 3b94e3a2f446bd8159226d7f2c810c852d8a5eb8
+          path: vscode-swak-markdown
+          persist-credentials: false
+
+      - name: Node.jsを準備
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '22.14.0'
+          package-manager-cache: false
+
+      - name: 共有元をビルド
+        working-directory: vscode-swak-markdown
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run build
+          ./node_modules/.bin/playwright install --with-deps chromium
+
+      - name: 配布ファイルを再ビルドして照合
+        working-directory: orca-swak-markdown
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run build
+          git diff --exit-code --stat -- editor.html pdf-export.js icon.png THIRD-PARTY-NOTICES.txt
+
+      - name: 対応する最小バージョンのOrcaで検査
+        working-directory: orca-swak-markdown
+        run: |
+          archive="$RUNNER_TEMP/orca-desktop.deb"
+          tool_dir="$RUNNER_TEMP/orca-tools"
+          curl --fail --silent --show-error --location --retry 3 \
+            https://github.com/stablyai/orca/releases/download/v1.4.286/orca-ide_1.4.286_amd64.deb -o "$archive"
+          echo "de1692e299311e48c071197c58628cf7fd3c9f89c16276331eb7af3ca39ac966  $archive" | sha256sum --check --status
+          dpkg-deb -x "$archive" "$tool_dir"
+          cli="$tool_dir/opt/Orca/resources/app.asar.unpacked/out/cli/index.js"
+          node "$cli" plugin check .
+          node "$cli" plugin test .
+
+      - name: Chromiumで編集・コピー・PDF保存を確認
+        working-directory: orca-swak-markdown
+        run: npm test

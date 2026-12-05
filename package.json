@@ -1,0 +1,15 @@
+{
+  "name": "orca-swak-markdown",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/browser.mjs"
+  },
+  "devDependencies": {
+    "@expo-google-fonts/biz-udgothic": "0.4.0",
+    "pdfkit": "0.21.0"
+  }
+}

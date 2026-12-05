@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; img-src data:; font-src data:; object-src 'none'; frame-src 'none'; form-action 'none'">
+  <title>Swak Markdown</title>
+  <!-- styles -->
+</head>
+<body class="vscode-body">
+  <header id="toolbar">
+    <div class="modes" role="group" aria-label="文書の表示">
+      <button type="button" data-mode="live" aria-pressed="true" class="selected">ライブ編集</button>
+      <button type="button" data-mode="preview" aria-pressed="false">閲覧</button>
+      <span class="toolbar-separator" aria-hidden="true"></span>
+      <button type="button" id="outline-toggle" aria-controls="outline">目次</button>
+      <button type="button" id="save-pdf" hidden>PDF保存</button>
+    </div>
+    <div class="formatting">
+      <span id="status" role="status" aria-live="polite"></span>
+      <span id="readonly" hidden>読み取り専用</span>
+    </div>
+  </header>
+  <div id="notice" role="alert" hidden></div>
+  <div id="recovery"></div>
+  <div id="document-layout">
+    <div id="document-content">
+      <main id="editor"></main>
+      <main id="preview" class="markdown-body" aria-label="閲覧" hidden></main>
+    </div>
+    <aside id="outline" aria-label="目次">
+      <div id="outline-resize" role="separator" aria-orientation="vertical" aria-label="目次の幅を調整" aria-controls="outline" tabindex="0"></div>
+      <div class="outline-header"><span>目次</span>
+        <div class="outline-actions">
+          <button type="button" id="outline-expand-all" aria-label="目次をすべて展開" title="すべて展開" disabled>＋</button>
+          <button type="button" id="outline-collapse-all" aria-label="目次をすべて折りたたむ" title="すべて折りたたむ" disabled>−</button>
+          <button type="button" id="outline-close" aria-label="目次を閉じる" title="閉じる">×</button>
+        </div>
+      </div>
+      <nav aria-label="見出し一覧"><ol id="outline-list"></ol><p id="outline-empty">見出しがありません</p></nav>
+    </aside>
+  </div>
+  <dialog id="manual-copy" aria-labelledby="manual-title">
+    <h2 id="manual-title">テキストをコピー</h2>
+    <p>選択した本文を端末のコピー操作でコピーしてください。</p>
+    <textarea readonly aria-label="コピーする本文"></textarea>
+    <button type="button" id="close-copy">閉じる</button>
+  </dialog>
+  <!-- script -->
+</body>
+</html>

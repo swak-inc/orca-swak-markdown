@@ -1,0 +1,87 @@
+body.vscode-body {
+  --vscode-editor-background: var(--orca-background, #fff);
+  --vscode-editor-foreground: var(--orca-foreground, #172536);
+  --vscode-foreground: var(--vscode-editor-foreground);
+  --vscode-descriptionForeground: var(--orca-muted-foreground, #516378);
+  --vscode-textLink-foreground: var(--h3-color, #316495);
+  --vscode-focusBorder: var(--orca-ring, #3975a7);
+  --vscode-widget-border: var(--orca-border, #c5d2dd);
+  --vscode-toolbar-hoverBackground: var(--orca-accent, #e7eff5);
+  --vscode-list-inactiveSelectionBackground: var(--orca-secondary, #e8f0f7);
+  --vscode-sideBar-background: var(--orca-card, var(--vscode-editor-background));
+  --vscode-errorForeground: var(--orca-destructive, #9d3030);
+  --copy-success-color: #17623e;
+  --vscode-font-family: var(--orca-font-sans, -apple-system, BlinkMacSystemFont, sans-serif);
+  margin: 0;
+  padding: 0;
+}
+body.vscode-dark { color-scheme: dark; }
+body.vscode-light { color-scheme: light; }
+body.vscode-dark {
+  --vscode-editor-background: var(--orca-background, #17212c);
+  --vscode-editor-foreground: var(--orca-foreground, #eaedf1);
+  --vscode-descriptionForeground: var(--orca-muted-foreground, #a5b5c6);
+  --vscode-list-inactiveSelectionBackground: var(--orca-secondary, #283a4d);
+  --copy-success-color: #89dfac;
+}
+#editor, #preview { overflow-wrap: anywhere; }
+.code-container { position: relative; min-width: 0; }
+.markdown-body .code-container > pre {
+  box-sizing: border-box;
+  max-width: 100%;
+  margin-block: var(--p-spacing);
+  padding-inline-end: 8.25rem;
+  overflow-x: auto;
+  white-space: pre;
+  background: var(--code-background, var(--vscode-list-inactiveSelectionBackground));
+}
+.code-container pre > code {
+  display: block;
+  inline-size: fit-content;
+  min-inline-size: 1ch;
+  max-inline-size: 100%;
+  overflow-x: auto;
+  font-family: var(--orca-font-mono, ui-monospace, monospace);
+}
+@media (max-width: 40rem) {
+  .markdown-body .code-container > pre { padding-block-start: 2.6rem; padding-inline-end: 1em; }
+}
+.copy-code {
+  position: absolute; inset-block-start: 5px; inset-inline-end: 6px;
+  padding: 3px 8px; border: 1px solid var(--vscode-widget-border); border-radius: 4px;
+  background: var(--vscode-editor-background); color: var(--vscode-foreground);
+  font: 500 12px/1.6 var(--vscode-font-family); white-space: nowrap; cursor: pointer; opacity: 0;
+}
+.code-container:hover > .copy-code, .code-container:focus-within > .copy-code { opacity: 1; }
+.copy-code:focus-visible { outline: 2px solid var(--vscode-focusBorder); outline-offset: 2px; }
+.copy-code.copied {
+  opacity: 1;
+  color: var(--copy-success-color);
+  border-color: var(--copy-success-color);
+  background: color-mix(in srgb, var(--copy-success-color) 14%, var(--vscode-editor-background));
+}
+.copy-code:active {
+  background: var(--vscode-list-inactiveSelectionBackground);
+  border-color: var(--vscode-textLink-foreground);
+  box-shadow: inset 0 1px 3px rgb(0 0 0 / 35%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .copy-code { transition: transform 90ms ease-out; }
+  .copy-code:active { transform: translateY(1px) scale(0.97); transition-duration: 0s; }
+}
+@media (hover: none) { .copy-code { opacity: 1; } }
+#manual-copy, .draft-recovery {
+  color: var(--vscode-foreground); background: var(--vscode-editor-background);
+  border: 1px solid var(--vscode-widget-border); border-radius: 6px; padding: 12px 16px;
+}
+#manual-copy { width: min(32rem, 80vw); }
+#manual-copy textarea, .draft-recovery textarea { box-sizing: border-box; width: 100%; min-height: 6em; }
+#manual-copy h2 { margin: 0; font-size: 16px; }
+#close-copy { margin-top: 8px; }
+#readonly { color: var(--vscode-descriptionForeground); font-size: 12px; }
+#recovery:empty { display: none; }
+.swak-list-content { min-width: 0; }
+@media print {
+  #toolbar, #outline, .copy-code, #manual-copy, #recovery { display: none !important; }
+  .markdown-body .code-container > pre { padding: 1em; }
+}
