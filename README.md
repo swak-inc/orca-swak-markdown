@@ -11,14 +11,21 @@ Edit meeting notes and runbooks directly in Orca’s styled Markdown view. Navig
 **Orcaデスクトップ 1.4.286以降**に対応しています。ツールバーは日本語です。Requires Orca desktop 1.4.286 or later. The toolbar labels are in Japanese.
 
 1. [ ] Orcaの **Settings → Plugins** を開き、プラグインを有効にします。Open **Settings → Plugins** and turn on plugins.
-2. [ ] コミュニティカタログで **Swak Markdown** を検索し、公開元 **swak-inc** とアクセス内容を確認してインストールします。Search for **Swak Markdown** in the community catalog, review the access request, and install the plugin published by **swak-inc**. [Orcaプラグインディレクトリ / Plugin directory](https://orca.dev/plugins/swak-inc/orca-swak-markdown)
+2. [ ] **Add plugin → From a Git URL…** を選び、下のURLを貼り付けて **Install** を押します。公開元が **swak-inc** であることとアクセス内容を確かめて有効にします。Choose **Add plugin → From a Git URL…**, paste the URL below, and select **Install**. Review the publisher **swak-inc** and the requested access, then enable the plugin.
+
+   ```text
+   https://github.com/swak-inc/orca-swak-markdown#v1.0.0
+   ```
+
 3. [ ] Orcaのファイルタブで `.md` または `.markdown` を開き、上部のエディター切替で **Swak Markdown** を選びます。Open a Markdown file and choose **Swak Markdown** in the tab’s editor picker. [操作を試すサンプル / Try the sample](sample.md)
 
-GitHubから直接インストールする場合は、次のコマンドを使います。Orcaが確認を求めたら、表示された権限を確認してください。To install directly from GitHub, run the command below and follow Orca’s approval prompt.
+ターミナルから同じ版を入れる場合は、次のコマンドを使います。Orcaが確認を求めたら、表示された権限を確認してください。To install the same version from a terminal, run the command below and follow Orca’s approval prompt.
 
 ```sh
-orca plugin install swak-inc/orca-swak-markdown
+orca plugin install swak-inc/orca-swak-markdown@v1.0.0
 ```
+
+コミュニティカタログへの掲載状況はOrcaのページで確認できます。掲載後は **Settings → Plugins** で **Swak Markdown** を検索してインストールできます。Check the directory page for the listing status. Once listed, search for **Swak Markdown** in **Settings → Plugins**. [Orcaの掲載状況 / Directory status](https://orca.dev/plugins/swak-inc/orca-swak-markdown)
 
 ## ライブ編集と閲覧 / Editing and reading
 
