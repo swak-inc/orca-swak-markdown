@@ -24,7 +24,7 @@ jobs:
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           repository: swak-inc/vscode-swak-markdown
-          ref: 3b94e3a2f446bd8159226d7f2c810c852d8a5eb8
+          ref: 31d6e17bcb16114b6654d0771bcba8f1d2f75c3c
           path: vscode-swak-markdown
           persist-credentials: false
 

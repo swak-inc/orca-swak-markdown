@@ -112,7 +112,7 @@ test('A4のPDFにSwakの帯とコード背景を描画し、章ごとに改ペ�
       const pixels = ctx.getImageData(0, 0, thumb.width, thumb.height).data;
       const colors = new Set();
       for (let i = 0; i < pixels.length; i += 4) colors.add((pixels[i] << 16) | (pixels[i+1] << 8) | pixels[i+2]);
-      window.fixture.paintedPages.push([0x0b3d63, 0xe6eff7, 0xf1f5f9].map(color => colors.has(color)));
+      window.fixture.paintedPages.push([0x0b3d63, 0xf0fdf4, 0xf1f5f9].map(color => colors.has(color)));
       return encode.call(this, callback, ...args);
     };
     const save = window.orca.files.saveAs;
@@ -353,4 +353,18 @@ test('並行更新では外部の版を表示し手元の下書きも回収で�
   await expect(page.getByRole('textbox', { name: '競合した手元の下書き' })).toHaveValue(/本文追記/);
   await page.getByRole('button', { name: '下書きをコピー' }).click();
   assert.match(await page.evaluate(() => window.fixture.copies.at(-1)), /本文追記/);
+});
+
+test('表セル内の<br>はライブ編集でもタグ表示にせず改行として描画し、編集後も<br>で保存する', async t => {
+  const text = '| 案件 | 内訳 |\n| :--- | :--- |\n| テスト校 | A: 10件<br>B: 2件<br />C: 1件 |\n';
+  const page = await openEditor(t, text);
+  await expect(page.locator('.ProseMirror table .swak-raw-inline')).toHaveCount(0);
+  const brCount = await page.locator('.ProseMirror table td br:not(.ProseMirror-trailingBreak)').count();
+  assert.equal(brCount, 2);
+  await page.locator('.ProseMirror table td').first().click();
+  await page.keyboard.press(process.platform === 'darwin' ? 'Meta+ArrowRight' : 'End');
+  await page.keyboard.insertText('更新');
+  const saved = await page.evaluate(() => window.fixture.writes.at(-1));
+  assert.ok(saved.includes('| テスト校更新 | A: 10件<br>B: 2件<br>C: 1件 |'), saved);
+  assert.ok(!saved.includes('\\<br>'), saved);
 });

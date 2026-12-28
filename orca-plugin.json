@@ -2,7 +2,7 @@
   "manifestVersion": 2,
   "id": "swak-markdown",
   "name": "Swak Markdown",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "SwakのライブプレビューでMarkdownを読み書きし、コードのコピーや日本語PDFの保存ができます。",
   "author": { "name": "Swak Inc.", "url": "https://swak.jp" },
   "license": "MIT",
