@@ -14,7 +14,7 @@ Edit meeting notes and runbooks directly in Orca’s styled Markdown view. Navig
 2. [ ] **Add plugin → From a Git URL…** を選び、下のURLを貼り付けて **Install** を押します。公開元が **swak-inc** であることとアクセス内容を確かめて有効にします。Choose **Add plugin → From a Git URL…**, paste the URL below, and select **Install**. Review the publisher **swak-inc** and the requested access, then enable the plugin.
 
    ```text
-   https://github.com/swak-inc/orca-swak-markdown#v1.0.0
+   https://github.com/swak-inc/orca-swak-markdown#v1.1.0
    ```
 
 3. [ ] Orcaのファイルタブで `.md` または `.markdown` を開き、上部のエディター切替で **Swak Markdown** を選びます。Open a Markdown file and choose **Swak Markdown** in the tab’s editor picker. [操作を試すサンプル / Try the sample](sample.md)
@@ -22,7 +22,7 @@ Edit meeting notes and runbooks directly in Orca’s styled Markdown view. Navig
 ターミナルから同じ版を入れる場合は、次のコマンドを使います。Orcaが確認を求めたら、表示された権限を確認してください。To install the same version from a terminal, run the command below and follow Orca’s approval prompt.
 
 ```sh
-orca plugin install swak-inc/orca-swak-markdown@v1.0.0
+orca plugin install swak-inc/orca-swak-markdown@v1.1.0
 ```
 
 コミュニティカタログへの掲載状況はOrcaのページで確認できます。掲載後は **Settings → Plugins** で **Swak Markdown** を検索してインストールできます。Check the directory page for the listing status. Once listed, search for **Swak Markdown** in **Settings → Plugins**. [Orcaの掲載状況 / Directory status](https://orca.dev/plugins/swak-inc/orca-swak-markdown)
@@ -35,7 +35,7 @@ Choose **ライブ編集** (Edit) to type directly into the document or check of
 
 | Markdown | 表示 / Appearance |
 | :--- | :--- |
-| `#` · `##` · `###` | 濃紺の章見出し、淡青のセクション、四角い小見出しマーカー / Navy chapters, pale-blue sections, and square subheading markers |
+| `#` · `##` · `###` | 濃紺の章見出し、濃紺下線のセクション、記号なしの濃紺小見出し / Navy chapter banners, deep-navy underlined sections, and symbol-free navy subheadings |
 | `==重要==` · `***要確認***` | ハイライトと赤太字 / Highlight and red bold |
 | `> [!tip]` · `> [!warning]` | 補足と注意を色とアイコンで区別。13種類に対応 / 13 callout types with colors and icons |
 | `- [ ]` · `- [x]` | クリックで切り替えられるタスク / Clickable tasks |
@@ -56,9 +56,9 @@ Add a language to a fenced block for syntax highlighting in both views, includin
 Use **PDF保存** (Save PDF), next to **目次** in the plugin toolbar. The export includes your latest edits. If a long document finishes rendering after the first click, choose **保存先を選ぶ** (Choose destination) to open the save dialog.
 
 - 先頭のH1はその位置から始まり、**本文の2つ目以降のH1** は新しいページから始まります。H2・H3は同じ章に続きます。The first H1 stays in the flow. Each subsequent top-level H1 starts a fresh page.
-- 見出し帯、表、チェックボックス、コードの配色を明るいA4の紙面に保ちます。紙面は300 dpiで描き、検索・選択できるテキストとリンクを重ねます。The light A4 page keeps the document’s styling, with a 300 dpi rendering, selectable text, and clickable links.
+- 見出し帯、表、チェックボックス、コードの配色を明るいA4の紙面に保ちます。紙面は600 dpiで描き、検索・選択できるテキストとリンクを重ねます。表がページをまたいでもヘッダー行を複製しません。The light A4 page keeps the document’s styling, with a 600 dpi rendering, selectable text, clickable links, and clean multi-page tables without duplicated headers.
 
-同梱のサンプルは先頭の章にチェックリストとコード、次の章に引き継ぎ表があります。You can export the same document yourself. [サンプル原稿 / Sample Markdown](sample.md) · [出力したPDF / Sample PDF](https://github.com/swak-inc/orca-swak-markdown/releases/download/v1.0.0/swak-markdown-sample.pdf)
+同梱のサンプルは先頭の章にチェックリストとコード、次の章に引き継ぎ表があります。You can export the same document yourself. [サンプル原稿 / Sample Markdown](sample.md) · [出力したPDF / Sample PDF](https://github.com/swak-inc/orca-swak-markdown/releases/download/v1.1.0/swak-markdown-sample.pdf)
 
 ## 文書の取り扱い / Document access
 
@@ -68,7 +68,7 @@ The plugin runs in Orca’s sandboxed editor. It works on the open document, sav
 
 ## 開発 / Development
 
-配布版はビルド済みです。共有するMarkdownモデル・配色・目次はVS Code版の固定コミットから読み込みます。The release includes its built assets. To rebuild, check out the shared VS Code source at the revision pinned by the build. [共有元のコミット / Pinned source](https://github.com/swak-inc/vscode-swak-markdown/tree/3b94e3a2f446bd8159226d7f2c810c852d8a5eb8)
+配布版はビルド済みです。共有するMarkdownモデル・配色・目次はVS Code版の固定コミットから読み込みます。The release includes its built assets. To rebuild, check out the shared VS Code source at the revision pinned by the build. [共有元のコミット / Pinned source](https://github.com/swak-inc/vscode-swak-markdown/tree/31d6e17bcb16114b6654d0771bcba8f1d2f75c3c)
 
 1. [ ] `vscode-swak-markdown` をこのリポジトリと同じ親フォルダーに置き、上記のコミットに切り替えます。別の場所を使う場合は `SWAK_MARKDOWN_SOURCE` を設定します。Check out the pinned source alongside this repository, or set `SWAK_MARKDOWN_SOURCE` to its location.
 2. [ ] VS Code版で `npm ci`、`npm run build`、`npx playwright install chromium` を実行します。In the VS Code checkout, install dependencies, build the shared assets, and install Chromium.

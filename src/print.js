@@ -3,8 +3,10 @@ import printCss from './print.css';
 // PDFの座標はポイント、ブラウザーの組版はCSSピクセル。ObsidianのA4標準余白に合わせる。
 export const paper = { width: 595.276, height: 841.89, left: 51.75, top: 52.5, right: 63, bottom: 51.75 };
 const ptPerPixel = 72 / 96;
-const width = Math.round((paper.width - paper.left - paper.right) / ptPerPixel * 64) / 64;
+const width = Math.floor((paper.width - paper.left - paper.right) / ptPerPixel);
 const height = Math.floor((paper.height - paper.top - paper.bottom) / ptPerPixel);
+const gap = 32;
+const stride = width + gap;
 const serializer = new XMLSerializer();
 
 function printContent(rendered) {
@@ -42,6 +44,7 @@ export async function layoutPrintDocument(rendered) {
   body.className = 'vscode-body vscode-light';
   body.style.setProperty('--paper-width', width + 'px');
   body.style.setProperty('--paper-height', height + 'px');
+  body.style.setProperty('--paper-gap', gap + 'px');
   const style = document.createElement('style');
   const math = article.querySelector('.katex') ? document.getElementById('math-styles').textContent : '';
   style.textContent = math + '\n' + document.getElementById('markdown-styles').textContent + '\n' + printCss;
@@ -55,12 +58,12 @@ export async function layoutPrintDocument(rendered) {
     await Promise.all(Array.from(article.querySelectorAll('img'), img => img.decode().catch(() => img.replaceWith(img.alt || '画像'))));
     article.getBoundingClientRect();
     await document.fonts.ready;
-    const pageCount = Math.max(1, Math.round(article.scrollWidth / width));
+    const pageCount = Math.max(1, Math.round((article.scrollWidth + gap) / stride));
     const origin = article.getBoundingClientRect();
     const locate = rect => {
       const dx = rect.left - origin.left;
-      const page = Math.min(pageCount - 1, Math.max(0, Math.floor((dx + 0.1) / width)));
-      return { page, x: paper.left + (dx - page * width) * ptPerPixel, y: paper.top + (rect.top - origin.top) * ptPerPixel,
+      const page = Math.min(pageCount - 1, Math.max(0, Math.floor((dx + gap / 2) / stride)));
+      return { page, x: paper.left + (dx - page * stride) * ptPerPixel, y: paper.top + (rect.top - origin.top) * ptPerPixel,
         width: rect.width * ptPerPixel, height: rect.height * ptPerPixel };
     };
     const pages = Array.from({ length: pageCount }, () => ({ text: [], links: [] }));
@@ -132,13 +135,13 @@ function addTextLines(node, locate, pages) {
 }
 
 export async function paintPrintPage(markup, index) {
-  const scale = 300 / 96;
+  const scale = 600 / 96;
   const canvas = document.createElement('canvas');
   canvas.width = Math.ceil(width * scale);
   canvas.height = Math.ceil(height * scale);
   const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + canvas.width + '" height="' + canvas.height
     + '" viewBox="0 0 ' + width + ' ' + height + '"><foreignObject width="100%" height="100%">'
-    + '<div xmlns="http://www.w3.org/1999/xhtml" lang="ja" style="transform:translateX(' + (-index * width) + 'px)">'
+    + '<div xmlns="http://www.w3.org/1999/xhtml" lang="ja" style="transform:translateX(' + (-index * stride) + 'px)">'
     + markup + '</div></foreignObject></svg>';
   const image = new Image();
   image.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);

@@ -5,9 +5,9 @@ import { fileURLToPath } from 'node:url';
 
 export const root = fileURLToPath(new URL('..', import.meta.url));
 export const upstream = resolve(process.env.SWAK_MARKDOWN_SOURCE || resolve(root, '../vscode-swak-markdown'));
-const revision = '3b94e3a2f446bd8159226d7f2c810c852d8a5eb8';
+const revision = '31d6e17bcb16114b6654d0771bcba8f1d2f75c3c';
 const actual = execFileSync('git', ['-C', upstream, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
 if (actual !== revision) {
-  throw new Error('Swak Markdown 1.1.7 のコミット ' + revision + ' を SWAK_MARKDOWN_SOURCE に指定してください。');
+  throw new Error('Swak Markdown 1.1.8+ のコミット ' + revision + ' を SWAK_MARKDOWN_SOURCE に指定してください。');
 }
 export const upstreamRequire = createRequire(resolve(upstream, 'package.json'));

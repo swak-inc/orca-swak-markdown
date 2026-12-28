@@ -6,7 +6,7 @@ body.vscode-body {
   --font-text-size: 14px; --text-normal: #222;
 }
 .print .markdown-preview-view {
-  column-width: var(--paper-width); column-count: 1; column-gap: 0; column-fill: auto;
+  column-width: var(--paper-width); column-count: 1; column-gap: var(--paper-gap); column-fill: auto;
   width: var(--paper-width); height: var(--paper-height);
   margin: 0; padding: 0; max-width: none;
   line-height: 1.6; overflow-wrap: anywhere; --p-spacing: 16.8px;
@@ -17,6 +17,7 @@ body.vscode-body {
 .print .markdown-body > div:has(> h1) ~ div > h1 { margin-top: 0; }
 .print .markdown-body > div:has(> :is(h1,h2,h3,h4,h5,h6)) { break-after: avoid-column; break-inside: avoid-column; }
 .print :is(tr, img, svg) { break-inside: avoid-column; }
+.print table thead { display: table-row-group !important; }
 .print .markdown-body :is(p, pre, li) { orphans: 2; widows: 2; }
 .print .markdown-body :is(img, svg) { max-width: 100%; }
 .print .markdown-body img { max-height: var(--paper-height); object-fit: contain; }
